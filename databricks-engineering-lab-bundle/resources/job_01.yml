@@ -1,0 +1,33 @@
+resources:
+  jobs:
+    job_01:
+      name: job_01_${bundle.target}
+      
+      parameters:
+        - name: catalog_name
+          default: ${var.catalog}
+        - name: schema_name
+          default: ${var.schema}
+          
+      tasks:
+        - task_key: job_01_extract
+          notebook_task:
+            notebook_path: ../src/job_01_dependencies/job_01_extract.py
+            base_parameters:
+              catalog: ${var.catalog}
+      
+        - task_key: job_01_transform
+          notebook_task:
+            notebook_path: ../src/job_01_dependencies/job_01_transform.py
+            base_parameters:
+              catalog: ${var.catalog}
+          depends_on: 
+            - task_key: job_01_extract
+      
+        - task_key: job_01_load
+          notebook_task:
+            notebook_path: ../src/job_01_dependencies/job_01_load.py
+            base_parameters:
+              catalog: ${var.catalog}
+          depends_on: 
+            - task_key: job_01_transform
