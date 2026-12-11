@@ -2,6 +2,10 @@
 bundle:
   name: "databricks-engineering-lab-bundle"
 
+experimental:
+  deployment_history: true
+
+
 include:
   - resources/*.yml
   - resources/*/*.yml
@@ -10,6 +14,9 @@ variables:
   catalog:
     description: Unity Catalog catalog to use for this target
     default: developement_catalog
+  schema: 
+    description: Unity Catalog schema to use for this target
+    default: default_schema
 
 targets:
   # The 'dev' target, for development purposes. This target is the default.
