@@ -1,0 +1,44 @@
+# Declarative Automation Bundle configuration, more info here: https://docs.databricks.com/en/dev-tools/bundles/settings.html
+bundle:
+  name: "databricks-engineering-lab-bundle"
+
+include:
+  - resources/*.yml
+  - resources/*/*.yml
+
+variables:
+  catalog:
+    description: Unity Catalog catalog to use for this target
+    default: developement_catalog
+
+targets:
+  # The 'dev' target, for development purposes. This target is the default.
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://dbc-c55bf336-ea9f.cloud.databricks.com
+    variables:
+      catalog: developement_catalog
+
+  # The 'stage' target, used for staging deployment.
+  stage:
+    mode: development
+    workspace:
+      host: https://dbc-c55bf336-ea9f.cloud.databricks.com
+    variables:
+      catalog: staging_catalog
+
+  # The 'prod' target, used for production deployment.
+  prod:
+    mode: production
+    workspace:
+      host: https://dbc-c55bf336-ea9f.cloud.databricks.com
+      # We always use /Users/dhruvil.github.repo@gmail.com for all resources to make sure we only have a single copy.
+      root_path: /Users/dhruvil.github.repo@gmail.com/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: production_catalog
+    run_as:
+      # This runs as dhruvil.github.repo@gmail.com in production. We could also use a service principal here,
+      # see https://docs.databricks.com/dev-tools/bundles/permissions.html.
+      user_name: dhruvil.github.repo@gmail.com
