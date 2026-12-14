@@ -35,6 +35,7 @@ targets:
       host: https://dbc-c55bf336-ea9f.cloud.databricks.com
     variables:
       catalog: staging_catalog
+      schema: default_stage_schema
 
   # The 'prod' target, used for production deployment.
   prod:
@@ -42,10 +43,17 @@ targets:
     workspace:
       host: https://dbc-c55bf336-ea9f.cloud.databricks.com
       # We always use /Users/dhruvil.github.repo@gmail.com for all resources to make sure we only have a single copy.
-      root_path: /Users/dhruvil.github.repo@gmail.com/.bundle/${bundle.name}/${bundle.target}
+      root_path: /Workspace/Users/6bb1d62f-5166-4069-85d0-eb64430b227f/.bundle/${bundle.name}/${bundle.target}
     variables:
       catalog: production_catalog
+      schema: default_prod_schema
+    git: 
+      branch: main
     run_as:
-      # This runs as dhruvil.github.repo@gmail.com in production. We could also use a service principal here,
-      # see https://docs.databricks.com/dev-tools/bundles/permissions.html.
-      user_name: dhruvil.github.repo@gmail.com
+      service_principal_name: 6bb1d62f-5166-4069-85d0-eb64430b227f
+    permissions:
+      - service_principal_name: 6bb1d62f-5166-4069-85d0-eb64430b227f
+        level: CAN_MANAGE
+      - user_name: dhruvil.github.repo@gmail.com
+        level: CAN_VIEW
+      
