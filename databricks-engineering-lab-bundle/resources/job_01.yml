@@ -8,19 +8,21 @@ resources:
           default: ${var.catalog}
         - name: schema_name
           default: ${var.schema}
-          
+
       tasks:
         - task_key: job_01_extract
           notebook_task:
             notebook_path: ../src/job_01_dependencies/job_01_extract.py
             base_parameters:
-              catalog: ${var.catalog}
+              catalog_name: "{{job.parameters.catalog_name}}"
+              schema_name: "{{job.parameters.schema_name}}"
       
         - task_key: job_01_transform
           notebook_task:
             notebook_path: ../src/job_01_dependencies/job_01_transform.py
             base_parameters:
-              catalog: ${var.catalog}
+              catalog_name: "{{job.parameters.catalog_name}}"
+              schema_name: "{{job.parameters.schema_name}}"
           depends_on: 
             - task_key: job_01_extract
       
@@ -28,6 +30,7 @@ resources:
           notebook_task:
             notebook_path: ../src/job_01_dependencies/job_01_load.py
             base_parameters:
-              catalog: ${var.catalog}
+              catalog_name: "{{job.parameters.catalog_name}}"
+              schema_name: "{{job.parameters.schema_name}}"
           depends_on: 
             - task_key: job_01_transform
