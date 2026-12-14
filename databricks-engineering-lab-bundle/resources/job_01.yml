@@ -37,5 +37,5 @@ resources:
 
       schedule:
         quartz_cron_expression: 0 0 0 * * ? *
-        timezone_id: America/Denver
-        pause_status: PAUSED
+        timezone_id: America/Boise
+        pause_status: UNPAUSED
